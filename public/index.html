@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant Watering</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" id="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>My plants</h1>
+        <p class="today" id="today-label"></p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-outline" id="open-due">Watering list <span class="count-pill" id="due-count">0</span></button>
+      <button type="button" class="btn btn-primary" id="add-plant"></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="pots-heading">
+    <div class="section-head">
+      <h2 id="pots-heading">Pots</h2>
+      <p id="pots-summary"></p>
+    </div>
+    <div id="plant-grid" class="plant-grid"></div>
+  </section>
+
+  <section class="feed" aria-labelledby="feed-heading">
+    <div class="section-head">
+      <h2 id="feed-heading">Feed</h2>
+      <p>Notes, photos and videos of your plants, saved on this PC.</p>
+    </div>
+    <form id="composer" class="composer card" novalidate></form>
+    <div id="feed-list"></div>
+    <div class="feed-more" id="feed-more"></div>
+  </section>
+
+  <p class="page-foot" id="page-foot"></p>
+</main>
+
+<dialog id="due-dialog" class="dialog due-dialog" aria-labelledby="due-title"></dialog>
+<dialog id="plant-dialog" class="dialog form-dialog" aria-labelledby="plant-form-title"></dialog>
+<dialog id="confirm-dialog" class="dialog confirm-dialog" aria-labelledby="confirm-title"></dialog>
+<dialog id="lightbox" class="lightbox" aria-label="Photo viewer"></dialog>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Your plants, photos, videos and feed posts.
+# They stay on your PC and are never uploaded to GitHub.
+/data/
+
+# Node.js downloaded by the installer from nodejs.org.
+/runtime/
+
+node_modules/
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
