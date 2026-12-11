@@ -127,7 +127,7 @@ You can keep the data somewhere else by setting the `PLANT_DATA_DIR` environment
 | The browser says the page can't be reached | The app's window was closed. Start the app again. |
 | "Port 8765 is used by another program" | Another program uses the same port. Close it, or set the `PORT` environment variable to e.g. `8766`. |
 | The Windows desktop icon stopped working | You probably moved the Plant Watering folder. In that folder, double-click `Create desktop shortcut`. |
-| Mac or Linux: the icon stopped working | You probably moved the Plant Watering folder. Run the install command again, or start the app with `sh ~/"Plant Watering"/start.sh`. |
+| Mac or Linux: the icon stopped working | You probably moved or renamed the Plant Watering folder. Move it back to your home folder and name it exactly `Plant Watering`. Don't run the install command before that: it would create a second, empty copy. |
 | Linux: the desktop icon only shows text or asks before opening | Right-click it and choose **Allow Launching**. Or open the app from the apps menu. |
 
 ---
@@ -145,7 +145,7 @@ You can keep the data somewhere else by setting the `PLANT_DATA_DIR` environment
 - **Installers:**
   - `install.ps1` (Windows) downloads `<repo>/archive/refs/heads/main.zip` and creates the desktop shortcut. `Install Plant Watering.bat` runs the `install.ps1` next to it if there is one, otherwise it downloads the online version.
   - `install.sh` (Mac/Linux) downloads `<repo>/archive/refs/heads/main.tar.gz` and creates the Mac app bundle or the Linux `.desktop` entry.
-  - Both copy the app into `Plant Watering` in the home folder, keep `data/` and `runtime/`, fetch Node.js if needed, and close a running copy through `POST /api/shutdown` before updating.
+  - Both copy the app into `Plant Watering` in the home folder, keep `data/` and `runtime/`, fetch Node.js if needed, and close a running copy before updating. `install.sh` does that through `POST /api/shutdown`; `install.ps1` stops the process that listens on the app's port.
   - Environment variables override the defaults: `PLANT_WATERING_DIR`, `PLANT_WATERING_SOURCE` (a URL or a local archive) and `PLANT_WATERING_NO_START=1`. For `install.sh` there are also `PLANT_WATERING_NO_SHORTCUT=1` and `PLANT_WATERING_FORCE_NODE=1`.
 - **Tests:** `tests/install-test.sh` and `tests/install-test.ps1` install, update and run the app in a temporary folder. GitHub Actions runs them on Ubuntu, macOS and Windows after every push (`.github/workflows/installers.yml`).
 - `server.js`: a small HTTP server with a JSON API, file uploads streamed to `data/media/`, and the saved data in `data/plants-data.json`.
