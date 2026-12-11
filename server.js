@@ -20,6 +20,7 @@ const DB_FILE = path.join(DATA_DIR, 'plants-data.json');
 const DB_BACKUP = path.join(DATA_DIR, 'plants-data.backup.json');
 const OPEN_BROWSER = !process.argv.includes('--no-open');
 const URL_TO_OPEN = `http://localhost:${PORT}/`;
+const LOCAL_HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`]);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -202,6 +203,11 @@ function send(res, status, body, headers = {}) {
 
 async function readJson(req) {
   const chunks = [];
+  // Only the app's own page sends JSON this way. Other websites cannot set this type
+  // on a request to this app without the browser asking permission first, which it never gets.
+  if (!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) {
+    throw new HttpError(415, 'Expected JSON');
+  }
   let size = 0;
   for await (const c of req) {
     size += c.length;
@@ -269,7 +275,20 @@ async function route(req, res) {
   const m = req.method;
   let match;
 
+  // Answer only requests addressed to this PC by name, so a web page cannot reach the app
+  // through a look-alike domain that points to this computer.
+  if (!LOCAL_HOSTS.has(String(req.headers.host || '').toLowerCase())) throw new HttpError(403, 'Forbidden');
+
   if (p === '/api/ping') return send(res, 200, { app: APP_ID, dataDir: DATA_DIR });
+
+  // Used by the installers to close the app before updating it.
+  if (p === '/api/shutdown' && m === 'POST') {
+    if (req.headers['x-plant-watering'] !== 'shutdown') throw new HttpError(403, 'Forbidden');
+    send(res, 200, { ok: true });
+    console.log('\n  Plant Watering was closed so it can be updated. You can close this window.\n');
+    writeChain.finally(() => setTimeout(() => process.exit(0), 100));
+    return;
+  }
 
   // Plants
   if (p === '/api/plants' && m === 'GET') return send(res, 200, { plants: db.plants });

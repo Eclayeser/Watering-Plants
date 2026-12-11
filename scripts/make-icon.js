@@ -1,5 +1,6 @@
 'use strict';
-// Draws the desktop icon (a sprout in a terracotta pot) and saves it as assets/plant-watering.ico.
+// Draws the app icon (a sprout in a terracotta pot) and saves it as assets/plant-watering.ico (Windows),
+// assets/plant-watering.icns (macOS) and assets/plant-watering.png (Linux).
 // Run once with: node scripts/make-icon.js  (the .ico is already included, so this is only needed to change it)
 const fs = require('fs');
 const path = require('path');
@@ -108,3 +109,20 @@ fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, Buffer.concat([header, ...entries, ...images]));
 fs.writeFileSync(path.join(__dirname, '..', 'assets', 'plant-watering.png'), images[0]);
 console.log('Saved', out);
+
+// macOS icon (.icns): the same picture as PNG images in the sizes Finder and the Dock use.
+const icnsTypes = [['icp4', 16], ['icp5', 32], ['icp6', 64], ['ic07', 128], ['ic08', 256], ['ic09', 512], ['ic10', 1024]];
+const icnsEntries = icnsTypes.map(([type, size]) => {
+  const data = png(size);
+  const head = Buffer.alloc(8);
+  head.write(type, 0, 'ascii');
+  head.writeUInt32BE(data.length + 8, 4);
+  return Buffer.concat([head, data]);
+});
+const icnsBody = Buffer.concat(icnsEntries);
+const icnsHead = Buffer.alloc(8);
+icnsHead.write('icns', 0, 'ascii');
+icnsHead.writeUInt32BE(icnsBody.length + 8, 4);
+const icnsOut = path.join(__dirname, '..', 'assets', 'plant-watering.icns');
+fs.writeFileSync(icnsOut, Buffer.concat([icnsHead, icnsBody]));
+console.log('Saved', icnsOut);

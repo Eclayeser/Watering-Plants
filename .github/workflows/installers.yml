@@ -1,0 +1,37 @@
+# Installs, updates and runs Plant Watering on real macOS, Linux and Windows machines
+# after every push, the way a user would. See tests/ for what is checked.
+name: Installers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac-linux:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools to check the apps-menu entry (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get install -y desktop-file-utils
+      - name: Install, update and run with install.sh
+        run: sh tests/install-test.sh
+
+  windows:
+    name: windows-latest
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install, update and run with install.ps1
+        shell: powershell
+        run: .\tests\install-test.ps1

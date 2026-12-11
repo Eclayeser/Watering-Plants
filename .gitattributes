@@ -1,4 +1,12 @@
+# Windows scripts need Windows line endings, macOS/Linux scripts need Unix line endings,
+# whatever system the repository is checked out on.
 *.bat text eol=crlf
 *.ps1 text eol=crlf
+*.sh text eol=lf
+*.command text eol=lf
+*.yml text eol=lf
+
 *.ico binary
+*.icns binary
+*.png binary
 *.woff2 binary
