@@ -3,7 +3,8 @@
 A small website that runs on your own computer (Windows, Mac or Linux) and tells you **which flower pots need water, when, and how much**.
 Open it, see what is due, water your plants and tick them off.
 
-![The watering list that opens when you start the app](docs/due-window.png)
+![My plants](docs/dashboard.png)
+![The watering list](docs/due-window.png)
 
 ## What it does
 
